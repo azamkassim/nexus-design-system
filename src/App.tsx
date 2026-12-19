@@ -1,3 +1,4 @@
+import ReviewTabs from './ReviewTabs'
 import { useMemo, useState } from 'react'
 import PresentationPanel from './PresentationPanel'
 import {
@@ -386,24 +387,8 @@ function App() {
       return <PresentationPanel />
     }
 
-    const placeholder: Record<Exclude<Tab, 'Overview' | 'Tasks' | 'Evidence' | 'Financial' | 'Presentations'>, { title: string; lines: string[] }> = {
-      Credit: { title: 'Credit Intelligence', lines: ['Strengths and weaknesses', 'Repayment source', 'Cashflow gate and stress outcome', 'Risk mitigants', 'Recommendation with evidence links'] },
-      Policy: { title: 'Policy & Decisioning', lines: ['Effective-dated rules', 'Clause-level evidence', 'Cashflow thresholds', 'Exception register', 'Human decision gate'] },
-      Documents: { title: 'Document Intelligence', lines: ['Source pack', 'Extraction status', 'Duplicates and conflicts', 'Missing-document requests'] },
-      Outputs: { title: 'Generated Outputs', lines: ['Pre-Assessment Memo', 'CAR', 'Executive Summary', 'Committee slides', 'LO / disbursement pack'] },
-      Timeline: { title: 'Immutable Activity Timeline', lines: activity.map((item) => `${item[0]} · ${item[1]} · ${item[2]}`) },
-    }
-
-    const content = placeholder[activeTab as keyof typeof placeholder]
-    return (
-      <section className="panel placeholder-panel">
-        <div className="section-kicker">WORKSPACE ENGINE</div>
-        <h2>{content.title}</h2>
-        <div className="placeholder-list">
-          {content.lines.map((line) => <div key={line}><span>✓</span>{line}</div>)}
-        </div>
-      </section>
-    )
+    return <ReviewTabs tab={activeTab} views={cashflowViews} policy={cashflowPolicy}
+      docs={evidence} events={activity} />
   }
 
   return (
